@@ -89,13 +89,18 @@ export default function AppShell({ initialUser, initialClasses }: {
     modal: null,
   })
 
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const mainRef = useRef<HTMLDivElement>(null)
   const supabase = createClient()
 
   useEffect(() => {
     const stored = localStorage.getItem('nurseprep_sidebar')
-    if (stored !== null) setSidebarOpen(stored === 'true')
+    if (stored !== null) {
+      setSidebarOpen(stored === 'true')
+    } else {
+      // Default: open on desktop, closed on mobile
+      setSidebarOpen(window.innerWidth >= 768)
+    }
   }, [])
 
   function toggleSidebar() {
@@ -174,7 +179,7 @@ export default function AppShell({ initialUser, initialClasses }: {
 
         <main
           ref={mainRef}
-          className="flex-1 overflow-y-auto pb-20 md:pb-8"
+          className="flex-1 min-h-0 overflow-y-scroll pb-20 md:pb-8"
         >
           <div
             className="max-w-4xl mx-auto px-4 py-5"
