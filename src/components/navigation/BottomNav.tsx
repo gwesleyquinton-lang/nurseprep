@@ -13,7 +13,7 @@ export default function BottomNav({ state, dispatch }: { state: any; dispatch: a
   const v = state.currentView
   return (
     <nav className="flex md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-1">
-      <div className="flex">
+      <div className="flex w-full">
         {NAV.map(({ id, label, Icon }) => (
           <button key={id} onClick={() => dispatch({ type: 'SET_VIEW', view: id })}
             className={`flex-1 flex flex-col items-center gap-0.5 py-2 transition-all btn-press

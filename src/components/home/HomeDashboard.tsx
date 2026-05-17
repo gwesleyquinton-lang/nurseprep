@@ -40,7 +40,7 @@ export default function HomeDashboard({ state, dispatch, supabase }: { state: an
   return (
     <div className="anim-fade-up space-y-6">
       {/* Greeting */}
-      <div className="bg-gradient-to-r from-lavender/30 via-mint/20 to-sky/20 dark:from-purple-900/30 dark:via-teal-900/20 dark:to-blue-900/20 rounded-2xl p-5">
+      <div className="bg-gradient-to-br from-lavender/50 via-mint/35 to-sky/25 dark:from-purple-900/50 dark:via-teal-900/35 dark:to-blue-900/25 rounded-2xl p-5 border border-lavender/20">
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-xl font-bold text-charcoal dark:text-white">{greeting}, {state.user.name} 👋</h1>
@@ -67,35 +67,35 @@ export default function HomeDashboard({ state, dispatch, supabase }: { state: an
       {/* Quick actions */}
       <div className="grid grid-cols-3 gap-3">
         <button onClick={() => dispatch({ type: 'OPEN_MODAL', modal: 'addClass' })}
-          className="tile-hover btn-press flex flex-col items-center gap-2 bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-4 border-2 border-dashed border-lavender/40">
-          <div className="w-10 h-10 rounded-xl bg-lavender/10 flex items-center justify-center text-lavender"><Plus size={22}/></div>
-          <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">Add Class</span>
+          className="tile-hover btn-press flex flex-col items-center gap-2 bg-gradient-to-b from-lavender/20 to-lavender/5 dark:from-purple-900/40 dark:to-purple-900/20 rounded-2xl p-5 border border-lavender/30">
+          <div className="w-11 h-11 rounded-xl bg-lavender flex items-center justify-center text-white shadow-sm"><Plus size={24}/></div>
+          <span className="text-xs font-semibold text-charcoal dark:text-gray-200">Add Class</span>
         </button>
         <button onClick={() => dispatch({ type: 'SET_VIEW', view: 'quickReview' })}
-          className="tile-hover btn-press flex flex-col items-center gap-2 bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-4">
-          <div className="w-10 h-10 rounded-xl bg-mint/30 flex items-center justify-center text-green-600"><Zap size={22}/></div>
-          <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">Quick Review</span>
+          className="tile-hover btn-press flex flex-col items-center gap-2 bg-gradient-to-b from-mint/30 to-mint/10 dark:from-teal-900/40 dark:to-teal-900/20 rounded-2xl p-5 border border-mint/40">
+          <div className="w-11 h-11 rounded-xl bg-mint flex items-center justify-center text-charcoal shadow-sm"><Zap size={24}/></div>
+          <span className="text-xs font-semibold text-charcoal dark:text-gray-200">Quick Review</span>
         </button>
         <button onClick={() => dispatch({ type: 'SET_VIEW', view: 'nclex' })}
-          className="tile-hover btn-press flex flex-col items-center gap-2 bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-4">
-          <div className="w-10 h-10 rounded-xl bg-sky/30 flex items-center justify-center text-blue-600"><Target size={22}/></div>
-          <span className="text-xs font-semibold text-gray-600 dark:text-gray-300">NCLEX Prep</span>
+          className="tile-hover btn-press flex flex-col items-center gap-2 bg-gradient-to-b from-sky/30 to-sky/10 dark:from-blue-900/40 dark:to-blue-900/20 rounded-2xl p-5 border border-sky/40">
+          <div className="w-11 h-11 rounded-xl bg-sky flex items-center justify-center text-charcoal shadow-sm"><Target size={24}/></div>
+          <span className="text-xs font-semibold text-charcoal dark:text-gray-200">NCLEX Prep</span>
         </button>
       </div>
 
       {/* Classes */}
       <div>
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-3 px-1">
           <h2 className="font-bold text-base text-charcoal dark:text-white">My Classes</h2>
           <button onClick={() => dispatch({ type: 'OPEN_MODAL', modal: 'addClass' })}
             className="text-xs text-lavender font-semibold btn-press flex items-center gap-1"><Plus size={14}/>Add</button>
         </div>
         {state.classes.length === 0
-          ? <div className="text-center py-16">
+          ? <div className="text-center py-16 w-full max-w-lg mx-auto">
               <div className="text-4xl mb-3">📚</div>
               <div className="font-semibold text-gray-600 dark:text-gray-300">No classes yet</div>
               <div className="text-sm text-gray-400 mt-1 mb-4">Add your first class to get started</div>
-              <Btn icon={Plus} onClick={() => dispatch({ type: 'OPEN_MODAL', modal: 'addClass' })}>Add Your First Class</Btn>
+              <Btn icon={Plus} onClick={() => dispatch({ type: 'OPEN_MODAL', modal: 'addClass' })} className="text-base px-8 py-3">Add Your First Class</Btn>
             </div>
           : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {state.classes.map((cls: Class) => <ClassTile key={cls.id} cls={cls} dispatch={dispatch}/>)}

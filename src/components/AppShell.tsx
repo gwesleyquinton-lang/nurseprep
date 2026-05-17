@@ -97,6 +97,8 @@ export default function AppShell({ initialUser, initialClasses }: {
     else html.classList.remove('dark')
   }, [state.darkMode])
 
+  useEffect(() => { window.scrollTo(0, 0) }, [state.currentView, state.currentModule])
+
   const refreshClasses = async () => {
     const { data } = await supabase
       .from('classes')
@@ -140,7 +142,7 @@ export default function AppShell({ initialUser, initialClasses }: {
   }
 
   return (
-    <div className={`min-h-screen bg-offwhite transition-colors duration-300 ${state.darkMode ? 'dark' : ''}`}>
+    <div className={`min-h-screen bg-offwhite transition-colors duration-300 overflow-x-hidden ${state.darkMode ? 'dark' : ''}`}>
       <TopBar state={state} dispatch={dispatch} />
       <div className="flex pt-14">
         <Sidebar state={state} dispatch={dispatch} />
