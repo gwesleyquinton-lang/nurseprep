@@ -144,7 +144,7 @@ export default function AppShell({ initialUser, initialClasses }: {
       <TopBar state={state} dispatch={dispatch} />
       <div className="flex pt-14">
         <Sidebar state={state} dispatch={dispatch} />
-        <main className="flex-1 pb-20 md:pb-8 overflow-x-hidden md:ml-[220px]">
+        <main className="flex-1 pb-20 md:pb-8 md:ml-[220px] min-w-0">
           <div
             className="max-w-4xl mx-auto px-4 py-5"
             key={`${state.currentView}-${state.currentModule}-${state.currentClassId}`}

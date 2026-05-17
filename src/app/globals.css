@@ -25,7 +25,6 @@ body {
   background: #FAF9F6;
   color: #2D3436;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 ::-webkit-scrollbar { width: 5px; height: 5px; }
