@@ -12,7 +12,7 @@ const NAV = [
 export default function Sidebar({ state, dispatch }: { state: any; dispatch: any }) {
   const v = state.currentView
   return (
-    <aside className="sidebar-nav flex-col fixed left-0 top-14 bottom-0 w-[220px] bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 z-30 py-4 gap-1 overflow-y-auto">
+    <aside className="hidden md:flex flex-col fixed left-0 top-14 bottom-0 w-[220px] bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 z-30 py-4 gap-1 overflow-y-auto">
       {NAV.map(({ id, label, Icon }) => (
         <button key={id} onClick={() => dispatch({ type: 'SET_VIEW', view: id })}
           className={`flex items-center gap-3 mx-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all btn-press

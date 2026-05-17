@@ -12,7 +12,7 @@ const NAV = [
 export default function BottomNav({ state, dispatch }: { state: any; dispatch: any }) {
   const v = state.currentView
   return (
-    <nav className="bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-1">
+    <nav className="flex md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-1">
       <div className="flex">
         {NAV.map(({ id, label, Icon }) => (
           <button key={id} onClick={() => dispatch({ type: 'SET_VIEW', view: id })}
