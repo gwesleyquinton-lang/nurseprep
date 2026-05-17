@@ -1,5 +1,5 @@
 'use client'
-import { useReducer, useEffect, useState } from 'react'
+import { useReducer, useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import type { Class, AppView, WorkspaceModule } from '@/lib/types'
 import TopBar from './navigation/TopBar'
@@ -89,7 +89,22 @@ export default function AppShell({ initialUser, initialClasses }: {
     modal: null,
   })
 
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const mainRef = useRef<HTMLDivElement>(null)
   const supabase = createClient()
+
+  useEffect(() => {
+    const stored = localStorage.getItem('nurseprep_sidebar')
+    if (stored !== null) setSidebarOpen(stored === 'true')
+  }, [])
+
+  function toggleSidebar() {
+    setSidebarOpen(prev => {
+      const next = !prev
+      localStorage.setItem('nurseprep_sidebar', String(next))
+      return next
+    })
+  }
 
   useEffect(() => {
     const html = document.documentElement
@@ -97,7 +112,9 @@ export default function AppShell({ initialUser, initialClasses }: {
     else html.classList.remove('dark')
   }, [state.darkMode])
 
-  useEffect(() => { window.scrollTo(0, 0) }, [state.currentView, state.currentModule])
+  useEffect(() => {
+    if (mainRef.current) mainRef.current.scrollTop = 0
+  }, [state.currentView, state.currentModule])
 
   const refreshClasses = async () => {
     const { data } = await supabase
@@ -142,11 +159,23 @@ export default function AppShell({ initialUser, initialClasses }: {
   }
 
   return (
-    <div className={`min-h-screen bg-offwhite transition-colors duration-300 overflow-x-hidden ${state.darkMode ? 'dark' : ''}`}>
-      <TopBar state={state} dispatch={dispatch} />
-      <div className="flex pt-14">
-        <Sidebar state={state} dispatch={dispatch} />
-        <main className="flex-1 pb-20 md:pb-8 md:ml-[220px] min-w-0">
+    <div className={`h-screen w-screen flex overflow-hidden bg-offwhite transition-colors duration-300 ${state.darkMode ? 'dark' : ''}`}>
+      {/* Sidebar — hidden on mobile via width:0 by default, shown on desktop */}
+      <Sidebar
+        state={state}
+        dispatch={dispatch}
+        open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
+
+      {/* Right column: TopBar + scrollable main */}
+      <div className="flex flex-col flex-1 min-w-0 h-screen">
+        <TopBar state={state} dispatch={dispatch} onToggleSidebar={toggleSidebar} />
+
+        <main
+          ref={mainRef}
+          className="flex-1 overflow-y-auto pb-20 md:pb-8"
+        >
           <div
             className="max-w-4xl mx-auto px-4 py-5"
             key={`${state.currentView}-${state.currentModule}-${state.currentClassId}`}
@@ -155,6 +184,7 @@ export default function AppShell({ initialUser, initialClasses }: {
           </div>
         </main>
       </div>
+
       <BottomNav state={state} dispatch={dispatch} />
 
       {state.modal === 'addClass' && (

@@ -1,10 +1,15 @@
 'use client'
-import { Moon, Sun, Pill } from 'lucide-react'
+import { Moon, Sun, Pill, Menu } from 'lucide-react'
 
-export default function TopBar({ state, dispatch }: { state: any; dispatch: any }) {
+export default function TopBar({ state, dispatch, onToggleSidebar }: { state: any; dispatch: any; onToggleSidebar: () => void }) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm">
+    <header className="flex-shrink-0 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm z-10">
       <div className="flex items-center gap-3 px-4 h-14">
+        <button onClick={onToggleSidebar}
+          className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-300 transition-colors btn-press flex-shrink-0">
+          <Menu size={20} />
+        </button>
+
         <button onClick={() => dispatch({ type: 'SET_VIEW', view: 'home' })}
           className="flex items-center gap-2 flex-shrink-0 btn-press">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-lavender to-sky flex items-center justify-center shadow-sm">
